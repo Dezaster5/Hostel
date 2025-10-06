@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+
+# SQLite database
+db.sqlite3
+
+# Environment variables
+.env
+
+# VS Code
+.vscode/
+
+# Node build artifacts (frontend)
+frontend/dist/
+node_modules/
+
+# Static files collected
+staticfiles/
+
+# OS files
+.DS_Store
+Thumbs.db

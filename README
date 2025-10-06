@@ -1,0 +1,133 @@
+# Hotel Booking System (Django + Vue.js)
+
+This project is a simple hotel booking system featuring user accounts (Guest/Staff), JWT authentication, profile management, room booking via Stripe Checkout, and an admin view for staff.
+
+## Prerequisites
+
+*   **Python 3.8+** and **pip**
+*   **Node.js 16+** and **npm** (or yarn)
+*   **Git** (optional, for cloning)
+*   A **virtual environment tool** for Python (like `venv` or `virtualenv`) is highly recommended.
+*   **Stripe Account:** You need API keys (Secret Key and Publishable Key) from Stripe.
+
+## Setup and Running
+
+Follow these steps to get the project running locally:
+
+**1. Backend Setup (Django)**
+
+*   **Clone the repository** (if you haven't already):
+    ```bash
+    git clone <your-repo-url>
+    cd <your-repo-directory> 
+    ```
+    (Or just ensure you are in the main project directory: `C:\Users\Мирас\Desktop\python\hotel`)
+
+*   **Create and activate a Python virtual environment:**
+    ```bash
+    # Windows (cmd)
+    python -m venv venv
+    venv\Scripts\activate
+
+    # macOS/Linux (bash)
+    # python3 -m venv venv
+    # source venv/bin/activate 
+    ```
+
+*   **Install Python dependencies:**
+    *(Ensure you have a `requirements.txt` file. If not, create one with `pip freeze > requirements.txt` after installing `django`, `djangorestframework`, `djangorestframework-simplejwt`, `stripe`, etc.)*
+    ```bash
+    pip install -r requirements.txt 
+    ```
+    *(If you don't have `requirements.txt`, install manually:*
+    `pip install django djangorestframework djangorestframework-simplejwt stripe python-dotenv` *(Add `python-dotenv` if you plan to use `.env` for backend secrets like Stripe Secret Key)*)*
+
+*   **(Optional but Recommended) Configure Backend Environment Variables:**
+    Create a `.env` file in the *backend root directory* (`hotel/.env`) for sensitive keys like your Stripe Secret Key:
+    ```env
+    STRIPE_SECRET_KEY=sk_test_YOUR_SECRET_KEY_HERE
+    # Add other backend secrets if needed (e.g., DATABASE_URL, SECRET_KEY for production)
+    ```
+    *Make sure `hotel_system/settings.py` is configured to read these (e.g., using `python-dotenv`). Add `.env` to your `.gitignore`.*
+
+*   **Apply Database Migrations:**
+    ```bash
+    python manage.py migrate
+    ```
+
+*   **Create a Superuser (for Admin access):**
+    ```bash
+    python manage.py createsuperuser 
+    ```
+    Follow the prompts to create an admin account. You can use this account to log in to the Django admin (`/admin/`) and it will also have staff privileges in the frontend app.
+
+*   **Run the Django Development Server:**
+    ```bash
+    python manage.py runserver
+    ```
+    The backend API should now be running, typically at `http://localhost:8000`.
+
+**2. Frontend Setup (Vue.js)**
+
+*   **Navigate to the frontend directory** (in a separate terminal window):
+    ```bash
+    cd frontend
+    ```
+
+*   **Create Frontend Environment File:**
+    Create a file named `.env` inside the `frontend` directory (`hotel/frontend/.env`).
+    Add your **Stripe Publishable Key** (this key is safe to expose in the frontend):
+    ```env
+    VITE_STRIPE_PUBLISHABLE_KEY=pk_test_YOUR_PUBLISHABLE_KEY_HERE 
+    ```
+    *Ensure `.env` is added to your `.gitignore`.*
+
+*   **Install Node.js dependencies:**
+    ```bash
+    npm install
+    ```
+
+*   **Run the Vue Development Server (Vite):**
+    ```bash
+    npm run dev
+    ```
+    The frontend application should now be running, typically at `http://localhost:5173`.
+
+**3. Accessing the Application**
+
+*   Open your web browser and navigate to the frontend URL (e.g., `http://localhost:5173`).
+*   You should see the hotel booking interface.
+*   You can register a new guest account or log in.
+*   Log in with the superuser created earlier to access the "Admin" link in the navbar (which leads to the booking list).
+*   The frontend interacts with the backend API running at `http://localhost:8000/api`.
+
+## Preparing for GitHub
+
+Before pushing this project to GitHub, follow these steps to avoid leaking secrets and to make the repo clean:
+
+1. Make sure `.gitignore` contains `venv/`, `db.sqlite3` and `.env` (this repo already includes them).
+2. Remove any local `.env` or other files with secrets from the working tree (they should remain only locally):
+
+```bash
+del .env           # Windows (cmd)
+# or: rm .env      # macOS / Linux
+```
+
+3. If you accidentally committed secrets earlier, remove them from git history before pushing. Use the BFG Repo-Cleaner or `git filter-branch`.
+
+4. Create a GitHub repository (on github.com) and copy the remote URL.
+
+5. Initialize git, add files, commit and push (example commands):
+
+```bash
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git push -u origin main
+```
+
+6. Locally keep your `.env` with secrets. Add instructions in `README` for other developers to create their own `.env` files with required keys.
+
+If you want, I can run the git init / commit commands here and help create a remote repo description file (but I cannot create the GitHub repo on your behalf unless you provide a token or create it yourself).

@@ -1,0 +1,28 @@
+/* frontend/src/index.css */
+
+/* 1) Подключаем Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2) Базовые переопределения «под дерево» */
+@layer base {
+  html, body {
+    @apply bg-wood-light text-cream font-serif;
+  }
+  a {
+    @apply text-wood-dark hover:text-wood;
+  }
+  button {
+    @apply bg-wood text-cream font-medium rounded shadow px-4 py-2;
+  }
+  table thead {
+    @apply bg-wood-dark text-cream;
+  }
+  table tbody tr {
+    @apply border-b border-wood-dark;
+  }
+  .container {
+    @apply mx-auto p-6;
+  }
+}

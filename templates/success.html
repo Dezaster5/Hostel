@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Status</title>
+  <link rel="stylesheet" href="{% static 'assets/app.css' %}">
+  <style>
+    body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+    .container { max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    .success { color: green; }
+    .error { color: red; }
+    a { color: #007bff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center h-screen">
+  <div class="container">
+    <h1>Booking Status</h1>
+
+    {% if success %}
+      <p class="success"><strong>Payment Successful!</strong></p>
+      <p>Your booking has been confirmed.</p>
+      {% if booking %}
+        <p><strong>Booking ID:</strong> {{ booking.id }}</p>
+        <p><strong>Room:</strong> {{ booking.room.name }} ({{ booking.room.hotel.name }})</p>
+        <p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+        <p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+      {% endif %}
+      <p>A confirmation email has been sent (if configured).</p>
+    {% elif error %}
+      <p class="error"><strong>Error:</strong> {{ error }}</p>
+      <p>There was a problem processing your booking. Please contact support if the issue persists.</p>
+    {% else %}
+      <p class="error"><strong>Payment Failed or Cancelled.</strong></p>
+      <p>Your payment was not successful, or the process was cancelled. Your booking has not been confirmed.</p>
+      <p>Please try again or contact support.</p>
+    {% endif %}
+
+    <hr style="margin: 20px 0;">
+
+    <p><a href="/">Return to Home Page</a></p>
+  </div>
+</body>
+</html>

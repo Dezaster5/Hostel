@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Booking System</title>
+  <!-- Подключаем скомпилированный CSS (Tailwind) -->
+  <link rel="stylesheet" href="{% static 'assets/index.css' %}">
+</head>
+<body class="bg-gray-50">
+  <!-- Элемент для Vue приложения -->
+  <div id="app"></div>
+  <!-- Глобальная переменная с publishable ключом Stripe (для компонента BookingForm) -->
+  <script>
+    window.stripePublicKey = "{{ STRIPE_PUBLISHABLE_KEY }}";
+  </script>
+  <!-- Подключаем Stripe.js -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <!-- Подключаем скомпилированный бандл Vue -->
+  <script src="{% static 'assets/app.js' %}"></script>
+</body>
+</html>
